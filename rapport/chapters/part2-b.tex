@@ -1,0 +1,26 @@
+\section{Pendule à N maillons} 
+\label{sec:part2-b}
+
+\subsection{Pendule à un maillon}
+
+Un pendule simple est constitué d’un point matériel de masse \( m \) suspendu à une tige rigide sans masse de longueur \( \ell \). Son état est décrit par l’angle \( \theta(t) \) entre la verticale et la tige. En négligeant les frottements, le mouvement est régi par l’équation différentielle non linéaire :
+\[
+\ddot{\theta} + \frac{g}{\ell} \sin(\theta) = 0
+\]
+
+Pour estimer la période d’oscillation \( T(\theta_0) \), on intègre cette équation numériquement à partir des conditions initiales :
+\[
+\theta(0) = \theta_0, \quad \dot{\theta}(0) = 0
+\]
+
+La fréquence correspondante est définie par \( f(\theta_0) = 1/T(\theta_0) \). Pour chaque valeur de \( \theta_0 \), on repère les deux premiers maxima locaux de \( \theta(t) \) et on en déduit la période \( T \) (double de l’intervalle entre deux maxima successifs), puis la fréquence.
+
+On trace ensuite \( f(\theta_0) \) en fonction de \( \theta_0 \). On constate que lorsque \( \theta_0 \to 0 \), la fréquence converge vers la valeur :
+\[
+f_0 = \frac{1}{2\pi} \sqrt{\frac{g}{\ell}}
+\]
+qui est la fréquence du pendule linéarisé. Cette observation valide l’approximation \( \sin(\theta) \approx \theta \) dans le régime des petites oscillations.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{rapport/pendule_frequence_theta0.png}
+\end{center}

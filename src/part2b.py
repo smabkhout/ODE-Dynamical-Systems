@@ -31,6 +31,7 @@ plt.ylabel("Fréquence (rad/s)")
 plt.legend()
 plt.title("Fréquence du pendule en fonction de l’angle initial")
 plt.grid()
+plt.savefig("pendule_frequence_theta0.png")
 plt.show()
 
 def double_pendulum(t, y, m=1, l=1):
