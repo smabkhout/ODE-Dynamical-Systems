@@ -77,5 +77,5 @@ def update(i):
 
 ani = animation.FuncAnimation(fig, update, frames=len(t_eval),
                               init_func=init, blit=True, interval=dt*1000)
-
+plt.savefig("double_pendule_animation.png")
 plt.show()
