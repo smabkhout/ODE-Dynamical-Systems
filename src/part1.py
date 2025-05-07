@@ -168,7 +168,7 @@ if __name__ == "__main__":
     ts_euler_1, ys_euler_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_euler)
     
     # Méthode du milieu
-    ts_midp_1, ys_midp_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_milieu)
+    ts_mid_1, ys_mid_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_milieu)
     
     # Méthode de Heun
     ts_heun_1, ys_heun_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_heun)
@@ -183,7 +183,7 @@ if __name__ == "__main__":
     plt.figure(figsize=(12, 10))
     plt.subplot(2, 1, 1)
     plt.plot(ts_euler_1, ys_euler_1[:, 0], 'b-', label="Euler")
-    plt.plot(ts_midp_1, ys_midp_1[:, 0], 'g--', label=" Milieu")
+    plt.plot(ts_mid_1, ys_mid_1[:, 0], 'g--', label=" Milieu")
     plt.plot(ts_heun_1, ys_heun_1[:, 0], 'm-.', label="Heun")
     plt.plot(ts_rk4_1, ys_rk4_1[:, 0], 'r:', label="RK4")
     plt.plot(ts_euler_1, exact_y_1, 'k-', label="Solution exacte")
@@ -195,29 +195,29 @@ if __name__ == "__main__":
     
     # Calcul des erreurs
     err_euler_1 = np.abs(ys_euler_1[:, 0] - exact_y_1)
-    err_midp_1 = np.abs(ys_midp_1[:, 0] - exact_y_1)
+    err_mid_1 = np.abs(ys_mid_1[:, 0] - exact_y_1)
     err_heun_1 = np.abs(ys_heun_1[:, 0] - exact_y_1)
     err_rk4_1 = np.abs(ys_rk4_1[:, 0] - exact_y_1)
     
-    # Tracé des erreurs (échelle logarithmique)
+    # trace des erreurs (echelle log)
     plt.subplot(2, 1, 2)
     plt.semilogy(ts_euler_1, err_euler_1, 'b-', label="Erreur Euler")
-    plt.semilogy(ts_midp_1, err_midp_1, 'g--', label="Erreur Milieu")
+    plt.semilogy(ts_mid_1, err_mid_1, 'g--', label="Erreur Milieu")
     plt.semilogy(ts_heun_1, err_heun_1, 'm-.', label="Erreur Heun")
     plt.semilogy(ts_rk4_1, err_rk4_1, 'r:', label="Erreur RK4")
     plt.grid(True)
     plt.legend()
     plt.xlabel('t')
-    plt.ylabel('Erreur absolue')
-    plt.title('Erreurs des méthodes numériques')
+    plt.ylabel('Erreur absolu')
+    plt.title('Erreurs des methodes numériques')
     
     # Affichage des erreurs maximales
-    print(f"Erreur max Euler: {np.max(err_euler_1):.8e}")
-    print(f"Erreur max p Milieu: {np.max(err_midp_1):.8e}")
-    print(f"Erreur max Heun: {np.max(err_heun_1):.8e}")
-    print(f"Erreur max RK4: {np.max(err_rk4_1):.8e}")
+    print(f"Erreur max Euler: {np.max(err_euler_1)}")
+    print(f"Erreur max Milieu: {np.max(err_mid_1)}")
+    print(f"Erreur max Heun: {np.max(err_heun_1)}")
+    print(f"Erreur max RK4: {np.max(err_rk4_1)}")
     
-    # y'(t) = [-y₂(t), y₁(t)], y(0) = [1, 0]
+    # y'(t) = [-y2(t), y1(t)], y(0) = [1, 0]
     # Solution exacte: y(t) = [cos(t), sin(t)]
     
     print("\nTest 2")
@@ -239,7 +239,7 @@ if __name__ == "__main__":
     ts_euler_2, ys_euler_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_euler)
     
     # Méthode du p milieu
-    ts_midp_2, ys_midp_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_milieu)
+    ts_mid_2, ys_mid_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_milieu)
     
     # Méthode de Heun
     ts_heun_2, ys_heun_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_heun)
@@ -256,7 +256,7 @@ if __name__ == "__main__":
     # Tracé de y1(t)
     plt.subplot(2, 2, 1)
     plt.plot(ts_euler_2, ys_euler_2[:, 0], 'b-', label="Euler")
-    plt.plot(ts_midp_2, ys_midp_2[:, 0], 'g--', label=" Milieu")
+    plt.plot(ts_mid_2, ys_mid_2[:, 0], 'g--', label=" Milieu")
     plt.plot(ts_heun_2, ys_heun_2[:, 0], 'm-.', label="Heun")
     plt.plot(ts_rk4_2, ys_rk4_2[:, 0], 'r:', label="RK4")
     plt.plot(ts_euler_2, exact_y_2[:, 0], 'k-', label="Exacte")
@@ -266,10 +266,10 @@ if __name__ == "__main__":
     plt.ylabel('y1(t)')
     plt.title('Composante y1(t)')
     
-    # Tracé de y2(t)
+    # Trace de y2(t)
     plt.subplot(2, 2, 2)
     plt.plot(ts_euler_2, ys_euler_2[:, 1], 'b-', label="Euler")
-    plt.plot(ts_midp_2, ys_midp_2[:, 1], 'g--', label=" Milieu")
+    plt.plot(ts_mid_2, ys_mid_2[:, 1], 'g--', label=" Milieu")
     plt.plot(ts_heun_2, ys_heun_2[:, 1], 'm-.', label="Heun")
     plt.plot(ts_rk4_2, ys_rk4_2[:, 1], 'r:', label="RK4")
     plt.plot(ts_euler_2, exact_y_2[:, 1], 'k-', label="Exacte")
@@ -279,10 +279,9 @@ if __name__ == "__main__":
     plt.ylabel('y2(t)')
     plt.title('Composante y2(t)')
     
-    # Tracé des solutions dans le plan de phase
     plt.subplot(2, 2, 3)
     plt.plot(ys_euler_2[:, 0], ys_euler_2[:, 1], 'b-', label="Euler")
-    plt.plot(ys_midp_2[:, 0], ys_midp_2[:, 1], 'g--', label=" Milieu")
+    plt.plot(ys_mid_2[:, 0], ys_mid_2[:, 1], 'g--', label=" Milieu")
     plt.plot(ys_heun_2[:, 0], ys_heun_2[:, 1], 'm-.', label="Heun")
     plt.plot(ys_rk4_2[:, 0], ys_rk4_2[:, 1], 'r:', label="RK4")
     plt.plot(exact_y_2[:, 0], exact_y_2[:, 1], 'k-', label="Exacte")
@@ -293,41 +292,40 @@ if __name__ == "__main__":
     plt.title('Plan de phase')
     plt.axis('equal')
     
-    # Calcul des erreurs (norme euclidienne)
+    # Calcul des erreur
     err_euler_2 = np.sqrt(np.sum((ys_euler_2 - exact_y_2)**2, axis=1))
-    err_midp_2 = np.sqrt(np.sum((ys_midp_2 - exact_y_2)**2, axis=1))
+    err_mid_2 = np.sqrt(np.sum((ys_mid_2 - exact_y_2)**2, axis=1))
     err_heun_2 = np.sqrt(np.sum((ys_heun_2 - exact_y_2)**2, axis=1))
     err_rk4_2 = np.sqrt(np.sum((ys_rk4_2 - exact_y_2)**2, axis=1))
     
-    # Tracé des erreurs (échelle logarithmique)
+    # Tracé des erreurs (échelle log)
     plt.subplot(2, 2, 4)
     plt.semilogy(ts_euler_2, err_euler_2, 'b-', label="Erreur Euler")
-    plt.semilogy(ts_midp_2, err_midp_2, 'g--', label="Erreur  Milieu")
+    plt.semilogy(ts_mid_2, err_mid_2, 'g--', label="Erreur  Milieu")
     plt.semilogy(ts_heun_2, err_heun_2, 'm-.', label="Erreur Heun")
     plt.semilogy(ts_rk4_2, err_rk4_2, 'r:', label="Erreur RK4")
     plt.grid(True)
     plt.legend()
     plt.xlabel('t')
-    plt.ylabel('Erreur (norme L²)')
-    plt.title('Erreurs des méthodes numériques')
+    plt.ylabel('Erreur')
+    plt.title('Erreurs des methodes numériques')
     
     # Affichage des erreurs maximales
-    print(f"Erreur max Euler: {np.max(err_euler_2):.8e}")
-    print(f"Erreur max p Milieu: {np.max(err_midp_2):.8e}")
-    print(f"Erreur max Heun: {np.max(err_heun_2):.8e}")
-    print(f"Erreur max RK4: {np.max(err_rk4_2):.8e}")
+    print(f"Erreur max Euler: {np.max(err_euler_2)}")
+    print(f"Erreur max Milieu: {np.max(err_mid_2)}")
+    print(f"Erreur max Heun: {np.max(err_heun_2)}")
+    print(f"Erreur max RK4: {np.max(err_rk4_2)}")
     
     # Affichage du champ des tangentes pour l'équation différentielle en dimension 2
     ax = draw_vector_field(f2, (-1.5, 1.5), (-1.5, 1.5), d=20)
     
-    # Ajout des trajectoires dans l'espace des phases
     ax.plot(ys_euler_2[:, 0], ys_euler_2[:, 1], 'b-', label="Euler", linewidth=1.5)
-    ax.plot(ys_midp_2[:, 0], ys_midp_2[:, 1], 'g--', label="p Milieu", linewidth=1.5)
+    ax.plot(ys_mid_2[:, 0], ys_mid_2[:, 1], 'g--', label="p Milieu", linewidth=1.5)
     ax.plot(ys_heun_2[:, 0], ys_heun_2[:, 1], 'm-.', label="Heun", linewidth=1.5)
     ax.plot(ys_rk4_2[:, 0], ys_rk4_2[:, 1], 'r:', label="RK4", linewidth=1.5)
     ax.plot(exact_y_2[:, 0], exact_y_2[:, 1], 'k-', label="Solution exacte", linewidth=2)
     ax.legend()
-    ax.set_title('Champ des tangentes et trajectoires pour y\'(t) = [-y₂(t), y₁(t)]')
+    ax.set_title('Champ des tangentes et trajectoires pour y\'(t) = [-y2(t), y1(t)]')
     
     plt.tight_layout()
     plt.show()
