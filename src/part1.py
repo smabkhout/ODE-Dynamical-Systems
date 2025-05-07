@@ -52,10 +52,11 @@ def step_rk4(y, t, h, f):
     k4 = f(y + h * k3, t + h)
     return y + (h / 6) * (k1 + 2*k2 + 2*k3 + k4)
 
- ''' 
- Methode N fois 
- '''
+
  def meth_n_step(y0, t0, N, h, f, meth):
+    """
+    Methode calculant un nombre N de pas de taille constante h  
+    """
     ys = [y0]
     ts = [t0]
     y = y0
@@ -65,4 +66,36 @@ def step_rk4(y, t, h, f):
         t += h
         ys.append(y)
         ts.append(t)
+    return np.array(ts), np.array(ys)
+
+
+def meth_epsilon(y0, t0, tf, eps, f, meth):
+    """
+    Méthode avec une solution approchée avec un paramétre d'erreur epsilon
+    """
+    ys = [y0]
+    ts = [t0]
+    y = y0
+    t = t0
+    h = (tf - t0) / 10  
+
+    while t < tf:
+        if t + h > tf:
+            h = tf - t
+
+        y_big = meth(y, t, h, f)
+        y_half = meth(y, t, h / 2, f)
+        y_small = meth(y_half, t + h / 2, h / 2, f)
+
+        error = np.linalg.norm(y_small - y_big, ord=np.inf)
+
+        if error < eps:
+            t += h
+            y = y_small
+            ts.append(t)
+            ys.append(y)
+            h *= 1.5  
+        else:
+            h *= 0.5  
+
     return np.array(ts), np.array(ys)
