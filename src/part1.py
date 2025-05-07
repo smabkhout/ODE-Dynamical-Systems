@@ -51,3 +51,18 @@ def step_rk4(y, t, h, f):
     k3 = f(y + 0.5 * h * k2, t + 0.5 * h)
     k4 = f(y + h * k3, t + h)
     return y + (h / 6) * (k1 + 2*k2 + 2*k3 + k4)
+
+ ''' 
+ Methode N fois 
+ '''
+ def meth_n_step(y0, t0, N, h, f, meth):
+    ys = [y0]
+    ts = [t0]
+    y = y0
+    t = t0
+    for _ in range(N):
+        y = meth(y, t, h, f)
+        t += h
+        ys.append(y)
+        ts.append(t)
+    return np.array(ts), np.array(ys)
