@@ -2,5 +2,26 @@
 \label{sec:equadiff}
 
 %class cauchy...
+% # ===== 1. Représentation d'un problème de Cauchy =====
+
+% # Un problème de Cauchy est défini par:
+% # - une condition initiale y0 (vecteur numpy pour dimension arbitraire)
+% # - un temps initial t0 (scalaire)
+% # - une fonction différentielle f(y, t) qui renvoie un vecteur de même dimension que y
+
+% # Exemple d'utilisation:
+% # Pour l'équation y'(t) = -y(t) avec y(0) = 1:
+% # y0 = np.array([1.0])  # condition initiale (dimension 1)
+% # t0 = 0.0              # temps initial
+% # f = lambda y, t: np.array([-y[0]])  # fonction différentielle
+
+% # Pour un système en dimension 2, par exemple:
+% # y'_1(t) = y_2(t)
+% # y'_2(t) = -y_1(t)
+% # avec y_1(0) = 0, y_2(0) = 1:
+% # y0 = np.array([0.0, 1.0])  # condition initiale (dimension 2)
+% # t0 = 0.0                   # temps initial
+% # f = lambda y, t: np.array([y[1], -y[0]])  # fonction différentielle
+
 
 %Comparer l’utilité de l’implémentation générique par rapport au projet précédent.
