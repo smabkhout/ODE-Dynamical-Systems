@@ -17,3 +17,19 @@ class CauchyProblem:
         self.f = f        # fonction différentielle
         self.dim = y0.shape[0] if isinstance(y0, np.ndarray) else 1
 
+
+### Méthodes de résolution ###
+
+def step_euler(y, t, h, f):
+    """
+    Méthode d'euler
+    """
+    return y + h * f(y, t)
+
+def step_milieu(y, t, h, f):
+    """
+    Méthode du point milieu
+    """
+    k1 = f(y, t)
+    k2 = f(y + 0.5 * h * k1, t + 0.5 * h)
+    return y + h * k2 
