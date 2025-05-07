@@ -3,79 +3,100 @@ import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 from scipy.integrate import solve_ivp
 
-# --- Paramètres physiques ---
-g = 9.81  # gravité
-l = 1.0   # longueur des tiges
-m = 1.0   # masse
+# --- Paramètres physiques globaux ---
+g = 9.81  # gravité (m/s²)
+l = 1.0   # longueur des tiges (m)
+m = 1.0   # masse (kg)
+dt = 0.02  # pas de temps (s)
+T = 20     # durée totale de la simulation (s)
 
-# --- Équations différentielles du pendule double ---
-def double_pendulum(t, y):
-    θ1, ω1, θ2, ω2 = y
-    Δ = θ2 - θ1
-    denom = (2 * m - m * np.cos(2 * Δ))
+def double_pendulum_equations(t, y):
+    """
+    Équations différentielles du pendule double :
+        y = [theta1, omega1, theta2, omega2]
+    
+    Retourne les dérivées [dtheta1/dt, domega1/dt, dtheta2/dt, domega2/dt]
+    """
+    theta1, omega1, theta2, omega2 = y
+    delta = theta2 - theta1
+    denom = (2 * m - m * np.cos(2 * delta))
 
-    dθ1 = ω1
-    dθ2 = ω2
+    dtheta1 = omega1
+    dtheta2 = omega2
 
-    dω1 = (m * g * np.sin(θ2) * np.cos(Δ) -
-           m * np.sin(Δ) * (l * ω2**2 * np.cos(Δ) + l * ω1**2) -
-           (2 * m) * g * np.sin(θ1)) / (l * denom)
+    domega1 = (m * g * np.sin(theta2) * np.cos(delta)
+               - m * np.sin(delta) * (l * omega2**2 * np.cos(delta) + l * omega1**2)
+               - 2 * m * g * np.sin(theta1)) / (l * denom)
 
-    dω2 = ((2 * np.sin(Δ)) *
-           (ω1**2 * l * m + g * m * np.cos(θ1) +
-            ω2**2 * l * m * np.cos(Δ))) / (l * denom)
+    domega2 = (2 * np.sin(delta) * (omega1**2 * l * m + g * m * np.cos(theta1)
+               + omega2**2 * l * m * np.cos(delta))) / (l * denom)
 
-    return [dθ1, dω1, dθ2, dω2]
+    return [dtheta1, domega1, dtheta2, domega2]
 
-# --- Conditions initiales ---
-θ1_0 = np.pi / 2
-θ2_0 = np.pi / 2 + 0.01
-y0 = [θ1_0, 0.0, θ2_0, 0.0]
+def simulate_pendulum(theta1_0, theta2_0):
+    """
+    Simule le pendule double à partir des angles initiaux.
+    
+    Retourne les trajectoires x1, y1, x2, y2 ainsi que la grille temporelle.
+    """
+    y0 = [theta1_0, 0.0, theta2_0, 0.0]
+    t_eval = np.arange(0, T, dt)
+    sol = solve_ivp(double_pendulum_equations, [0, T], y0, t_eval=t_eval)
+    
+    theta1, theta2 = sol.y[0], sol.y[2]
+    x1 = l * np.sin(theta1)
+    y1 = -l * np.cos(theta1)
+    x2 = x1 + l * np.sin(theta2)
+    y2 = y1 - l * np.cos(theta2)
 
-# --- Temps de simulation ---
-T = 20
-dt = 0.02
-t_eval = np.arange(0, T, dt)
+    return x1, y1, x2, y2, t_eval
 
-# --- Intégration numérique ---
-sol = solve_ivp(double_pendulum, [0, T], y0, t_eval=t_eval)
-θ1, θ2 = sol.y[0], sol.y[2]
+def animate_pendulum(x1, y1, x2, y2, t_eval):
+    """
+    Anime le pendule double à partir des trajectoires données.
+    """
+    fig, ax = plt.subplots()
+    ax.set_xlim(-2.2, 2.2)
+    ax.set_ylim(-2.2, 2.2)
+    ax.set_aspect('equal')
+    ax.grid()
+    ax.set_title("Pendule double (animation)")
 
-# --- Calcul des coordonnées (x, y) ---
-x1 = l * np.sin(θ1)
-y1 = -l * np.cos(θ1)
-x2 = x1 + l * np.sin(θ2)
-y2 = y1 - l * np.cos(θ2)
+    # Trajectoires et masses
+    line, = ax.plot([], [], 'o-', lw=2, color='gray')
+    mass1, = ax.plot([], [], 'bo', markersize=12)
+    mass2, = ax.plot([], [], 'bo', markersize=12)
 
-# --- Préparation de l’animation ---
-fig, ax = plt.subplots()
-ax.set_xlim(-2.2, 2.2)
-ax.set_ylim(-2.2, 2.2)
-ax.set_aspect('equal')
-ax.grid()
-ax.set_title("Pendule double (animation)")
+    def init():
+        line.set_data([], [])
+        mass1.set_data([], [])
+        mass2.set_data([], [])
+        return line, mass1, mass2
 
-# Ligne reliant les points (pivot -> masse1 -> masse2)
-line, = ax.plot([], [], 'o-', lw=2, color='gray')
-# Masses (en bleu)
-mass1, = ax.plot([], [], 'bo', markersize=12)
-mass2, = ax.plot([], [], 'bo', markersize=12)
+    def update(i):
+        thisx = [0, x1[i], x2[i]]
+        thisy = [0, y1[i], y2[i]]
+        line.set_data(thisx, thisy)
+        mass1.set_data([thisx[1]], [thisy[1]])
+        mass2.set_data([thisx[2]], [thisy[2]])
+        return line, mass1, mass2
 
-def init():
-    line.set_data([], [])
-    mass1.set_data([], [])
-    mass2.set_data([], [])
-    return line, mass1, mass2
+    ani = animation.FuncAnimation(
+        fig, update, frames=len(t_eval),
+        init_func=init, blit=True, interval=dt * 1000
+    )
 
-def update(i):
-    thisx = [0, x1[i], x2[i]]
-    thisy = [0, y1[i], y2[i]]
-    line.set_data(thisx, thisy)
-    mass1.set_data([thisx[1]], [thisy[1]])  # Important : utiliser des listes
-    mass2.set_data([thisx[2]], [thisy[2]])
-    return line, mass1, mass2
+    plt.show()
 
-ani = animation.FuncAnimation(fig, update, frames=len(t_eval),
-                              init_func=init, blit=True, interval=dt*1000)
-plt.savefig("double_pendule_animation.png")
-plt.show()
+def main():
+    """
+    Point d’entrée principal.
+    Lance la simulation et l’animation du pendule double.
+    """
+    theta1_0 = np.pi / 2
+    theta2_0 = np.pi / 2 + 0.01
+    x1, y1, x2, y2, t_eval = simulate_pendulum(theta1_0, theta2_0)
+    animate_pendulum(x1, y1, x2, y2, t_eval)
+
+if __name__ == "__main__":
+    main()

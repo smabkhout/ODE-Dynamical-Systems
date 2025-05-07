@@ -22,7 +22,7 @@ f_0 = \frac{1}{2\pi} \sqrt{\frac{g}{\ell}}
 qui est la fréquence du pendule linéarisé. Cette observation valide l’approximation \( \sin(\theta) \approx \theta \) dans le régime des petites oscillations.
 
 \begin{center}
-\includegraphics[width=0.6\textwidth]{rapport/pendule_frequence_theta0.png}
+\includegraphics[width=0.4\textwidth]{rapport/pendule_frequence_theta0.png}
 \end{center}
 
 \subsection{Pendule à deux maillons}
@@ -67,7 +67,28 @@ On calcule les trajectoires cartésiennes des deux masses, puis on anime le mouv
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.6\textwidth]{double_pendule_animation.png}
+    \includegraphics[width=0.4\textwidth]{double_pendule_animation.png}
     \caption{Extrait de l’animation de la trajectoire du pendule double.}
     \label{fig:double_pendule_anim}
+\end{figure}
+
+\subsection{Trajectoire de l’extrémité du pendule double}
+
+Pour visualiser le comportement dynamique du système, on s’intéresse à la trajectoire de l’extrémité du second maillon dans le plan. Cette trajectoire, obtenue en calculant les coordonnées cartésiennes \( (x_2(t), y_2(t)) \), met en évidence la nature chaotique du pendule double. Les figures suivantes montrent deux trajectoires correspondant à des conditions initiales très proches, illustrant leur divergence rapide.
+
+\begin{figure}[!h]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{trajectoire1_xy.png}
+        \caption{Trajectoire 1 : \( x \) en fonction de \( y \).}
+        \label{fig:traj1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{trajectoire2_xy.png}
+        \caption{Trajectoire 2 : \( x \) en fonction de \( y \).}
+        \label{fig:traj2}
+    \end{minipage}
 \end{figure}
