@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 class CauchyProblem:
-   """
+    """
     Représente un problème de Cauchy :
         y(t0) = y0
         y'(t) = f(y(t), t)
@@ -12,12 +12,11 @@ class CauchyProblem:
         y0  : vecteur ou scalaire représentant la condition initiale
         t0  : instant initial
     """
-def __init__(self, y0, t0, f):
-    self.y0 = y0      # condition initiale
-    self.t0 = t0      # temps initial
-    self.f = f        # fonction différentielle
-    self.dim = y0.shape[0] if isinstance(y0, np.ndarray) else 1
-
+    def __init__(self, y0, t0, f):
+        self.y0 = y0      # condition initiale
+        self.t0 = t0      # temps initial
+        self.f = f        # fonction différentielle
+        self.dim = self.y0.shape[0] if len(self.y0.shape) > 0 else 1
 
 ### Methodes de résolution ###
 
@@ -102,10 +101,14 @@ def meth_epsilon(y0, t0, tf, eps, f, meth):
     return np.array(ts), np.array(ys)
 
 
-def draw_vector_field(f, x_range, y_range, d=20):
+def draw_vector_field(problem, x_range, y_range, d=20):
     """
     Dessine le champ des tangentes d'une équation différentielle en dimension 2
     """
+
+    if problem.dim != 2:
+        raise ValueError("Le champ des tangentes ne peut être tracé qu'en dimension 2")
+    
     x = np.linspace(x_range[0], x_range[1], d)
     y = np.linspace(y_range[0], y_range[1], d)
     X, Y = np.meshgrid(x, y)
@@ -116,7 +119,7 @@ def draw_vector_field(f, x_range, y_range, d=20):
     for i in range(d):
         for j in range(d):
             p = np.array([X[i, j], Y[i, j]])
-            derivatives = f(p, 0)  # on prend le temps égal 0
+            derivatives = problem.f(p, 0)  # on prend le temps égal 0
             U[i, j] = derivatives[0]
             V[i, j] = derivatives[1]
     
@@ -151,9 +154,11 @@ if __name__ == "__main__":
     print("Test 1")
     
     # Définition du problème
-    f1 = lambda y, t: np.array([y[0]/(1+t**2)])
     y0_1 = np.array([1.0])
     t0_1 = 0.0
+    def f1(y, t):
+        return np.array([y[0]/(1+t**2)])
+    problem1 = CauchyProblem(y0_1, t0_1, f1)
     
     # Solution exacte
     def exact_sol_1(t):
@@ -165,16 +170,16 @@ if __name__ == "__main__":
     h_1 = (tf_1 - t0_1) / N_1
     
     # Méthode d'Euler
-    ts_euler_1, ys_euler_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_euler)
+    ts_euler_1, ys_euler_1 = meth_n_step(problem1.y0, problem1.t0, N_1, h_1, problem1.f, step_euler)
     
     # Méthode du milieu
-    ts_mid_1, ys_mid_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_milieu)
+    ts_mid_1, ys_mid_1 = meth_n_step(problem1.y0, problem1.t0, N_1, h_1, problem1.f, step_milieu)
     
     # Méthode de Heun
-    ts_heun_1, ys_heun_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_heun)
+    ts_heun_1, ys_heun_1 = meth_n_step(problem1.y0, problem1.t0, N_1, h_1, problem1.f, step_heun)
     
     # Méthode RK4
-    ts_rk4_1, ys_rk4_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_rk4)
+    ts_rk4_1, ys_rk4_1 = meth_n_step(problem1.y0, problem1.t0, N_1, h_1, problem1.f, step_rk4)
     
     exact_y_1 = np.array([exact_sol_1(t) for t in ts_euler_1])
     
@@ -208,7 +213,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.xlabel('t')
     plt.ylabel('Erreur absolu')
-    plt.title('Erreurs des methodes numériques')
+    plt.title('Erreurs des methodes numériques (Équation 1)')
     
     # Affichage des erreurs maximales
     print(f"Erreur max Euler: {np.max(err_euler_1)}")
@@ -221,9 +226,11 @@ if __name__ == "__main__":
     
     print("\nTest 2")
     
-    f2 = lambda y, t: np.array([-y[1], y[0]])
     y0_2 = np.array([1.0, 0.0])
     t0_2 = 0.0
+    def f2(y, t):
+        return np.array([-y[1], y[0]])
+    problem2 = CauchyProblem(y0_2, t0_2, f2)
     
     # Solution exacte
     def exact_sol_2(t):
@@ -235,16 +242,16 @@ if __name__ == "__main__":
     h_2 = (tf_2 - t0_2) / N_2
     
     # Méthode d'Euler
-    ts_euler_2, ys_euler_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_euler)
+    ts_euler_2, ys_euler_2 = meth_n_step(problem2.y0, problem2.t0, N_2, h_2, problem2.f, step_euler)
     
     # Méthode du p milieu
-    ts_mid_2, ys_mid_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_milieu)
+    ts_mid_2, ys_mid_2 = meth_n_step(problem2.y0, problem2.t0, N_2, h_2, problem2.f, step_milieu)
     
     # Méthode de Heun
-    ts_heun_2, ys_heun_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_heun)
+    ts_heun_2, ys_heun_2 = meth_n_step(problem2.y0, problem2.t0, N_2, h_2, problem2.f, step_heun)
     
     # Méthode RK4
-    ts_rk4_2, ys_rk4_2 = meth_n_step(y0_2, t0_2, N_2, h_2, f2, step_rk4)
+    ts_rk4_2, ys_rk4_2 = meth_n_step(problem2.y0, problem2.t0, N_2, h_2, problem2.f, step_rk4)
     
     # Solution exacte aux temps de la grille
     exact_y_2 = np.array([exact_sol_2(t) for t in ts_euler_2])
@@ -307,7 +314,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.xlabel('t')
     plt.ylabel('Erreur')
-    plt.title('Erreurs des methodes numériques')
+    plt.title('Erreurs des methodes numériques (Équation 2)')
     
     # erreurs maximales
     print(f"Erreur max Euler: {np.max(err_euler_2)}")
@@ -315,8 +322,8 @@ if __name__ == "__main__":
     print(f"Erreur max Heun: {np.max(err_heun_2)}")
     print(f"Erreur max RK4: {np.max(err_rk4_2)}")
     
-    # champ des tangentes pour l'équation différentielle en dimension 2
-    ax = draw_vector_field(f2, (-1.5, 1.5), (-1.5, 1.5), d=20)
+    #champ des tangentes pour l'équation différentielle en dimension 2
+    ax = draw_vector_field(problem2, (-1.5, 1.5), (-1.5, 1.5), d=20)
     
     ax.plot(ys_euler_2[:, 0], ys_euler_2[:, 1], 'b-', label="Euler", linewidth=1.5)
     ax.plot(ys_mid_2[:, 0], ys_mid_2[:, 1], 'g--', label="p Milieu", linewidth=1.5)
