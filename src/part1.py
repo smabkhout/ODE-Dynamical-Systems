@@ -19,7 +19,7 @@ def __init__(self, y0, t0, f):
     self.dim = y0.shape[0] if isinstance(y0, np.ndarray) else 1
 
 
-### Méthodes de résolution ###
+### Methodes de résolution ###
 
 def step_euler(y, t, h, f):
     """
@@ -131,7 +131,7 @@ def draw_vector_field(f, x_range, y_range, d=20):
     U = U / norm
     V = V / norm
     
-    # Dessin du champ de vecteurs
+    # dessine le champ de tangente
     plt.figure(figsize=(10, 8))
     plt.quiver(X, Y, U, V, angles='xy', scale_units='xy', scale=30, width=0.003)
     plt.grid(True)
@@ -141,7 +141,7 @@ def draw_vector_field(f, x_range, y_range, d=20):
     plt.xlim(x_range)
     plt.ylim(y_range)
     
-    return plt.gca()  # Retourne l'objet axes pour d'éventuelles modifications
+    return plt.gca()
 
 
 if __name__ == "__main__":
@@ -160,8 +160,8 @@ if __name__ == "__main__":
         return np.exp(np.arctan(t))
     
     # Résolution avec différentes méthodes
-    tf_1 = 5.0
-    N_1 = 100
+    tf_1 = 10.0
+    N_1 = 200
     h_1 = (tf_1 - t0_1) / N_1
     
     # Méthode d'Euler
@@ -176,7 +176,6 @@ if __name__ == "__main__":
     # Méthode RK4
     ts_rk4_1, ys_rk4_1 = meth_n_step(y0_1, t0_1, N_1, h_1, f1, step_rk4)
     
-    # solution exacte
     exact_y_1 = np.array([exact_sol_1(t) for t in ts_euler_1])
     
     # trace des solutions
@@ -282,7 +281,7 @@ if __name__ == "__main__":
     plt.subplot(2, 2, 3)
     plt.plot(ys_euler_2[:, 0], ys_euler_2[:, 1], 'b-', label="Euler")
     plt.plot(ys_mid_2[:, 0], ys_mid_2[:, 1], 'g--', label=" Milieu")
-    plt.plot(ys_heun_2[:, 0], ys_heun_2[:, 1], 'm-.', label="Heun")
+    plt.plot(ys_heun_2[:, 0], ys_heun_2[:, 1], 'm:', label="Heun")
     plt.plot(ys_rk4_2[:, 0], ys_rk4_2[:, 1], 'r:', label="RK4")
     plt.plot(exact_y_2[:, 0], exact_y_2[:, 1], 'k-', label="Exacte")
     plt.grid(True)
@@ -310,13 +309,13 @@ if __name__ == "__main__":
     plt.ylabel('Erreur')
     plt.title('Erreurs des methodes numériques')
     
-    # Affichage des erreurs maximales
+    # erreurs maximales
     print(f"Erreur max Euler: {np.max(err_euler_2)}")
     print(f"Erreur max Milieu: {np.max(err_mid_2)}")
     print(f"Erreur max Heun: {np.max(err_heun_2)}")
     print(f"Erreur max RK4: {np.max(err_rk4_2)}")
     
-    # Affichage du champ des tangentes pour l'équation différentielle en dimension 2
+    # champ des tangentes pour l'équation différentielle en dimension 2
     ax = draw_vector_field(f2, (-1.5, 1.5), (-1.5, 1.5), d=20)
     
     ax.plot(ys_euler_2[:, 0], ys_euler_2[:, 1], 'b-', label="Euler", linewidth=1.5)
