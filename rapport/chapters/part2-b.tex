@@ -21,74 +21,51 @@ f_0 = \frac{1}{2\pi} \sqrt{\frac{g}{\ell}}
 \]
 qui est la fréquence du pendule linéarisé. Cette observation valide l’approximation \( \sin(\theta) \approx \theta \) dans le régime des petites oscillations.
 
-\begin{center}
-\includegraphics[width=0.4\textwidth]{rapport/pendule_frequence_theta0.png}
-\end{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{rapport/pendule_frequence_theta0.png}
+    \caption{Fréquence en fonction de l’angle initial du pendule simple.}
+    \label{fig:pendule_freq}
+\end{figure}
+\FloatBarrier
 
 \subsection{Pendule à deux maillons}
 
-Le pendule double est un système mécanique constitué de deux masses ponctuelles \( m \), chacune suspendue à une tige rigide de longueur \( \ell \), la première étant accrochée à un pivot fixe, et la seconde suspendue à l’extrémité de la première. Le système évolue dans un plan sans frottements. Ce système possède deux degrés de liberté : les angles \( \theta_1(t) \) et \( \theta_2(t) \) que font les tiges avec la verticale.
+Le pendule double comporte deux masses ponctuelles \(m\) reliées par deux tiges rigides de longueur \(\ell\), évoluant dans un plan sans frottements. Ses deux degrés de liberté sont les angles \(\theta_1(t)\) et \(\theta_2(t)\) de chaque tige par rapport à la verticale, avec leurs vitesses angulaires respectives \(\omega_1\) et \(\omega_2\).
 
-\paragraph{Modélisation}
+La modélisation via les équations de Lagrange aboutit à un système de quatre équations différentielles non linéaires couplées, sans solution analytique connue. Ce système est intégré numériquement (par exemple avec la méthode de Runge–Kutta d’ordre 4) afin de simuler les trajectoires et d’analyser le comportement chaotique du pendule double.
 
-La dynamique du pendule double est régie par les lois de la mécanique de Lagrange. On définit :
-\begin{itemize}
-    \item \( \theta_1(t) \) : angle formé par la première tige avec la verticale,
-    \item \( \theta_2(t) \) : angle formé par la seconde tige avec la verticale,
-    \item \( \omega_1 = \dot{\theta}_1 \), \( \omega_2 = \dot{\theta}_2 \) : vitesses angulaires,
-    \item \( \delta = \theta_2 - \theta_1 \) : angle relatif entre les deux tiges.
-\end{itemize}
-
-En supposant des tiges de même masse \( m \) et de même longueur \( \ell \), les équations différentielles issues des équations de Lagrange s’écrivent :
-
-\[
-\begin{cases}
-\dot{\theta}_1 = \omega_1 \\
-\dot{\theta}_2 = \omega_2 \\
-\dot{\omega}_1 = \dfrac{m g \sin(\theta_2) \cos(\delta) - m \sin(\delta) \left( \ell \omega_2^2 \cos(\delta) + \ell \omega_1^2 \right) - 2m g \sin(\theta_1)}{\ell \left(2m - m \cos(2\delta)\right)} \\
-\dot{\omega}_2 = \dfrac{2 \sin(\delta) \left( \omega_1^2 \ell m + g m \cos(\theta_1) + \omega_2^2 \ell m \cos(\delta) \right)}{\ell \left(2m - m \cos(2\delta)\right)}
-\end{cases}
-\]
-
-Ces équations forment un système d’équations différentielles non linéaires couplées, d’ordre 1, à 4 dimensions. Leur résolution analytique est impossible en général, d’où l’intérêt d’utiliser une méthode numérique.
-
-\paragraph{Simulation numérique}
-
-Nous avons implémenté une intégration numérique du système à l’aide de la méthode de Runge-Kutta d’ordre 5 via \texttt{solve\_ivp} de \texttt{scipy.integrate}. Les conditions initiales utilisées sont :
-\[
-\theta_1(0) = \frac{\pi}{2}, \quad \theta_2(0) = \frac{\pi}{2} + 0{,}01, \quad \omega_1(0) = \omega_2(0) = 0
-\]
-La légère différence entre \( \theta_1(0) \) et \( \theta_2(0) \) permet de mettre en évidence le comportement \textbf{chaotique} du système, très sensible aux conditions initiales.
-
-\paragraph{Résultats}
-
-On calcule les trajectoires cartésiennes des deux masses, puis on anime le mouvement à l’aide de \texttt{matplotlib.animation}. L’animation illustre bien la richesse dynamique du système : instabilités, inversions rapides, trajectoires complexes. Ce comportement chaotique est typique des systèmes non linéaires de faible dimension.
-
-
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{double_pendule_animation.png}
     \caption{Extrait de l’animation de la trajectoire du pendule double.}
     \label{fig:double_pendule_anim}
 \end{figure}
+\FloatBarrier
 
 \subsection{Trajectoire de l’extrémité du pendule double}
 
-Pour visualiser le comportement dynamique du système, on s’intéresse à la trajectoire de l’extrémité du second maillon dans le plan. Cette trajectoire, obtenue en calculant les coordonnées cartésiennes \( (x_2(t), y_2(t)) \), met en évidence la nature chaotique du pendule double. Les figures suivantes montrent deux trajectoires correspondant à des conditions initiales très proches, illustrant leur divergence rapide.
+Pour visualiser le comportement dynamique du système, on suit la trajectoire de l’extrémité du second maillon dans le plan. Sur la même figure, quatre trajectoires sont tracées pour des conditions initiales très proches (\(\theta_1(0)=\pi/2\), \(\theta_2(0)=\pi/2 + \{0,\,0.001,\,0.002,\,0.003\}\)), montrant leur divergence rapide due au caractère chaotique du système.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
-    \begin{minipage}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{trajectoire1_xy.png}
-        \caption{Trajectoire 1 : \( x \) en fonction de \( y \).}
-        \label{fig:traj1}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{trajectoire2_xy.png}
-        \caption{Trajectoire 2 : \( x \) en fonction de \( y \).}
-        \label{fig:traj2}
-    \end{minipage}
+    \includegraphics[width=0.5\textwidth]{trajectories.png}
+    \caption{Trajectoires de l’extrémité du pendule double pour de légères variations des conditions initiales.}
+    \label{fig:trajectories}
 \end{figure}
+\FloatBarrier
+
+
+\subsection{Carte du temps de premier retournement}
+
+Pour quantifier la sensibilité du pendule double aux conditions initiales, nous avons défini le « temps de premier retournement » comme l’instant \( t \) auquel l’angle \(\theta_2(t)\) de la seconde tige dépasse \(\pi\) en valeur absolue. En balayant un maillage de couples \(\bigl(\theta_1(0),\theta_2(0)\bigr)\) autour de \(\pi/2\), on obtient la carte suivante :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{heat_map.png}
+    \caption{Carte du temps de premier retournement en fonction des angles initiaux \(\theta_1(0)\) et \(\theta_2(0)\).}
+    \label{fig:heat_map}
+\end{figure}
+
+On observe que de légères variations de \(\theta_1(0)\) ou \(\theta_2(0)\) entraînent des différences notables dans le délai de basculement, soulignant le caractère chaotique du système : certaines régions basculent presque immédiatement (couleurs sombres), tandis que d’autres restent stables plus longtemps (couleurs claires).  
+\FloatBarrier
