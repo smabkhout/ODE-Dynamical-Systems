@@ -5,15 +5,16 @@ de nombreux phénomènes. Cependant, la plupart d'eux ne peuvent être résolues
 méthodes numériques.
 
 Dans ce projet, nous nous intéressons aux méthodes numériques à un pas, qui permettent 
-d'approximer la solution d'un problème de Cauchy de la forme :
-\begin{equation}
-\begin{cases}
-y(t_0) = y_0\\
-y'(t) = f(y(t), t)
-\end{cases}
-\end{equation}
+d'approximer la solution d'un problème de Cauchy. 
+% de la forme :
+% \begin{equation}
+% \begin{cases}
+% y(t_0) = y_0\\
+% y'(t) = f(y(t), t)
+% \end{cases}
+% \end{equation}
 Pour représenter un problème de Cauchy dans notre code, nous avons choisi une approche avec une 
-classe \texttt{CauchyProblem} qui encapsule les éléments essentiels du problème soit : la fonction 
+classe \texttt{CauchyProblem} qui rassemble les éléments essentiels du problème soit : la fonction 
 $f$, $y_0, t_0$ et et la dimension du problème.
 Cette représentation permet de traiter des ED à différentes dimensions.
 
@@ -29,7 +30,7 @@ Pourcomparer les performances des différentes méthodes, nous avons calculé su
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\linewidth]{rapport/chapters/erreur_des_methodes.png}
+    \includegraphics[width=0.5\linewidth]{rapport/chapters/erreur_des_methodes.png}
     \caption{Erreur des méthodes numériques}
     \label{erreur}
 \end{figure}
@@ -40,7 +41,7 @@ la dynamique des équations différentielles en dimension 2 (Figure \ref{tangent
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{rapport/chapters/tangente.png}
+    \includegraphics[width=0.4\linewidth]{rapport/chapters/tangente.png}
     \caption{Champ des tangentes et trajectoires pour l'équation 2 (dimension 2)}
     \label{tangente}
 \end{figure}
