@@ -10,50 +10,48 @@ from scipy.signal import argrelextrema
 # 1. Pendule simple : fréquence vs angle initial
 # -----------------------------------------------------------------------------
 
-g = 9.81   # gravité (m/s²)
-l = 1.0    # longueur de la tige (m)
+# --- Constantes physiques ---
+g = 9.81  # gravité
+l = 1.0   # longueur des tiges
+m = 1.0   # masse des pendules
 
+# --- Équation différentielle du pendule simple ---
 def pendulum_eq(t, y):
     """
-    Équation du pendule simple :
-      y = [θ, ω]
-      dθ/dt = ω
-      dω/dt = -(g/l) * sin(θ)
+    y = [theta, omega]
     """
-    θ, ω = y
-    return [ω, -g/l * np.sin(θ)]
+    theta, omega = y
+    return [omega, -g / l * np.sin(theta)]
 
-def find_frequency(theta0, T_sim=20.0, n_steps=2000):
+def find_frequency(theta0):
     """
-    Intègre pendulum_eq de t=0 à T_sim, repère les maxima de θ(t),
-    calcule la période moyenne T, et renvoie ω = 2π/T.
+    Fréquence d’oscillation pour angle initial theta0.
     """
-    sol = solve_ivp(
-        pendulum_eq, [0, T_sim], [theta0, 0.0],
-        t_eval=np.linspace(0, T_sim, n_steps), rtol=1e-8, atol=1e-10
-    )
-    θ = sol.y[0]
+    sol = solve_ivp(pendulum_eq, [0, 20], [theta0, 0],
+                    t_eval=np.linspace(0, 20, 2000))
+    theta = sol.y[0]
     t = sol.t
-    peaks = argrelextrema(θ, np.greater)[0]
-    if len(peaks) < 2:
+    max_idx = argrelextrema(theta, np.greater)[0]
+    if len(max_idx) < 2:
         return np.nan
-    T = np.mean(np.diff(t[peaks]))
-    return 2*np.pi / T
+    T = np.mean(np.diff(t[max_idx]))
+    return 2 * np.pi / T
 
 def plot_frequency_vs_theta():
-    thetas = np.linspace(0.01, np.pi-0.1, 50)
-    freqs = [find_frequency(th) for th in thetas]
-
+    """
+    Trace la fréquence mesurée en fonction de l’angle initial.
+    """
+    theta_vals = np.linspace(0.01, np.pi - 0.1, 50)
+    freqs = [find_frequency(th) for th in theta_vals]
     plt.figure()
-    plt.plot(thetas, freqs, 'o-', label="Mesurée")
-    plt.axhline(np.sqrt(g/l), color='r', ls='--', label="Linéaire")
+    plt.plot(theta_vals, freqs, label="Mesurée")
+    plt.axhline(np.sqrt(g / l), color='r', linestyle='--', label="Linéraire")
     plt.xlabel("θ₀ (rad)")
-    plt.ylabel("Fréquence ω (rad/s)")
-    plt.title("Fréquence d'oscillation vs angle initial")
+    plt.ylabel("Fréquence (rad/s)")
+    plt.title("Fréquence vs angle initial")
     plt.legend()
-    plt.grid(True)
-    plt.tight_layout()
-    plt.savefig("pendule_frequence_theta0.png", dpi=200)
+    plt.grid()
+    plt.savefig("pendule_frequence_theta0.png")
     plt.show()
 
 # -----------------------------------------------------------------------------
@@ -63,62 +61,53 @@ def plot_frequency_vs_theta():
 m = 1.0  # masse identique pour les deux masses
 
 def double_pendulum(t, y):
-    """
-    Équations du pendule double (symétrisé, masses et longueurs identiques).
-    y = [θ₁, ω₁, θ₂, ω₂]
-    """
     θ1, ω1, θ2, ω2 = y
     Δ = θ2 - θ1
-    denom = 2 - np.cos(2*Δ)
+    denom = 2*m - m*np.cos(2*Δ)
 
     dθ1 = ω1
     dθ2 = ω2
 
     dω1 = (
-        np.sin(θ2)*np.cos(Δ)
-        - np.sin(Δ)*(ω2**2 * np.cos(Δ) + ω1**2)
-        - 2*np.sin(θ1)
-    ) / denom
+        m*g*np.sin(θ2)*np.cos(Δ)
+        - m*np.sin(Δ)*(l*ω2**2*np.cos(Δ) + l*ω1**2)
+        - 2*m*g*np.sin(θ1)
+    ) / (l*denom)
 
     dω2 = (
-        2*np.sin(Δ) * (ω1**2 + np.cos(θ1) + ω2**2*np.cos(Δ))
-    ) / denom
+        2*np.sin(Δ)
+        * (ω1**2*l*m + g*m*np.cos(θ1) + ω2**2*l*m*np.cos(Δ))
+    ) / (l*denom)
 
     return [dθ1, dω1, dθ2, dω2]
 
-def simulate_double_pendulum(theta1_0, theta2_0, T=20.0, n_steps=3000):
-    """
-    Intègre double_pendulum et trace (x₂(t), y₂(t)) pour l'extrémité.
-    """
-    y0 = [theta1_0, 0.0, theta2_0, 0.0]
+def simulate_double_pendulum(θ1_0, θ2_0, T=20.0, steps=3000):
+    y0 = [θ1_0, 0.0, θ2_0, 0.0]
     sol = solve_ivp(
         double_pendulum, [0, T], y0,
-        t_eval=np.linspace(0, T, n_steps),
+        t_eval=np.linspace(0, T, steps),
         rtol=1e-8, atol=1e-10
     )
-
     θ1, θ2 = sol.y[0], sol.y[2]
     x1, y1 = l*np.sin(θ1), -l*np.cos(θ1)
     x2 = x1 + l*np.sin(θ2)
     y2 = y1 - l*np.cos(θ2)
-
-    plt.plot(x2, y2, lw=0.8, label=f"Δθ₂={theta2_0 - np.pi/2:.3f}")
+    plt.plot(x2, y2, lw=0.8, label=f"Δθ₂ = {θ2_0 - np.pi/2:.3f}")
 
 def plot_multiple_trajectories():
     plt.figure(figsize=(8,6))
     base = np.pi/2
-    for d in [0.0, 0.001, 0.002, 0.003]:
-        simulate_double_pendulum(base, base + d)
+    for δ in [0.0, 0.001, 0.002, 0.003]:
+        simulate_double_pendulum(base, base + δ)
     plt.xlabel("x")
     plt.ylabel("y")
     plt.axis("equal")
-    plt.title("Trajectoires du pendule double\nconditions initiales proches")
+    plt.title("Trajectoires pour conditions initiales proches")
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
     plt.savefig("trajectoires_double_pendule.png", dpi=200)
     plt.show()
-
 # -----------------------------------------------------------------------------
 # 3. Carte fractale du temps de premier retournement
 # -----------------------------------------------------------------------------
