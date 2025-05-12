@@ -1,65 +1,59 @@
-\section{Système proie-prédateur de Lotka-Volterra} 
-\label{sec:part2-a}
+\section{Système proie–prédateur de Lotka–Volterra}
+\label{sec:part2-2}
 
-%qst 1
-%qst 3
-
-%question 8 mhm ta tsawboha
-Un \textbf{point singulier} d’un système différentiel est un point où toutes les dérivées 
-s’annulent, c’est-à-dire un point $(N, P)$ tel que :
+Un \emph{point singulier} du système est défini par
 \[
-\frac{dN}{dt} = 0 \quad \text{et} \quad \frac{dP}{dt} = 0
+\frac{dN}{dt}=0,\quad \frac{dP}{dt}=0,
+\]
+ce qui pour 
+\(\displaystyle
+\frac{dN}{dt}=N(a-bP),\quad \frac{dP}{dt}=P(cN-d)
+\)
+donne les équilibres
+\[
+(N,P)=(0,0)
+\quad\text{et}\quad
+\Bigl(\frac{d}{c},\,\frac{a}{b}\Bigr).
+\]
+Le premier correspond à l’extinction conjointe ; le second, à un équilibre non trivial.
+
+\bigskip
+\noindent\textbf{Simulation et résultats.}  
+On intègre numériquement (RK4, pas fixe) pour :
+\[
+y=(N,P),\quad y(0)=(10,5),\quad t\in[0,100].
 \]
 
-Le système de Lotka-Volterra s’écrit :
-\[
-\begin{cases}
-\frac{dN}{dt} = N(a - bP) \\
-\frac{dP}{dt} = P(cN - d)
-\end{cases}
-\]
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lotka_time_series.png}
+    \caption{Évolution temporelle de \(N(t)\) et \(P(t)\).}
+    \label{fig:lotka_time}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lotka_phase.png}
+    \caption{Orbites \((N(t),P(t))\) pour divers états initiaux.}
+    \label{fig:lotka_phase}
+  \end{subfigure}
+  \caption{(a) Série temporelle des populations ; (b) plan de phase du modèle.}
+  \label{fig:lotka_time_phase}
+\end{figure}
 
-Cherchons les points $(N, P)$ pour lesquels ces deux équations s’annulent.
+On observe sur la sous-figure (a) que les populations de proies \(N(t)\) et de prédateurs \(P(t)\) oscillent périodiquement, avec un léger décalage de phase : le pic de proies précède toujours celui des prédateurs.  
+La sous-figure (b) révèle des orbites fermées dans le plan de phase, illustrant la conservation d’une quantité analogue à une énergie et confirmant le caractère récurrent et non amorti du modèle de Lotka–Volterra.
 
-\begin{itemize}
-    \item $\frac{dN}{dt} = N(a - bP) = 0$ \quad implique soit $N = 0$, soit $P = \frac{a}{b}$.
-    \item $\frac{dP}{dt} = P(cN - d) = 0$ \quad implique soit $P = 0$, soit $N = \frac{d}{c}$.
-\end{itemize}
+\medskip
+Pour étudier la sensibilité locale, on trace le champ de vecteurs et la trajectoire centrale à \(y_0=(10,5)\), puis quatre trajectoires issues de perturbations infinitésimales, et de même autour de l’équilibre non trivial :
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{lotka_vector_field_y0.png}
+  \hfill
+  \includegraphics[width=0.45\textwidth]{lotka_vector_field_eq.png}
+  \caption{Champ de vecteurs et trajectoires autour de \(y_0=(10,5)\) (gauche) et de \(\bigl(\tfrac{d}{c},\tfrac{a}{b}\bigr)\) (droite).}
+  \label{fig:lotka_local}
+\end{figure}
 
-En combinant ces conditions, on obtient les deux points d’équilibre suivants :
-\begin{itemize}
-    \item $(N, P) = (0, 0)$ : extinction totale des deux populations.
-    \item $\left(N, P\right) = \left( \dfrac{d}{c}, \dfrac{a}{b} \right)$ : équilibre non 
-    trivial entre proies et prédateurs.
-\end{itemize}
-
-Ainsi, les \textbf{points singuliers} du système de Lotka-Volterra sont :
-\[
-(0, 0) \quad \text{et} \quad \left( \dfrac{d}{c}, \dfrac{a}{b} \right)
-\]
-
-%qst 9 dok les 2 figure lkhara (dwira o dok khtot mkhrbqin) mhm ta tswboh
-Nous avons tracé les trajectoires du système de Lotka-Volterra dans le plan de 
-phase $(N(t), P(t))$, en partant de différentes conditions initiales.
-
-\begin{itemize}
-    \item \textbf{Lorsque l'on part exactement du point d'équilibre} 
-    $\left( \dfrac{d}{c}, \dfrac{a}{b} \right)$, la solution reste constante 
-    dans le temps. Graphiquement, cela correspond à un \textbf{point fixe} dans le plan 
-    de phase, autour duquel les trajectoires voisines s'enroulent.
-    
-    \item \textbf{Lorsque l'on part d’un point proche du point singulier}, les trajectoires 
-    obtenues sont des \textbf{orbites fermées}, qui ressemblent à des cercles ou ellipses 
-    régulières. Cela illustre la nature \textit{centrale} de ce point : les populations 
-    oscillent de manière périodique, sans tendance à diverger ou à converger.
-    
-    \item \textbf{Lorsque l’on part d’un point éloigné de l’équilibre}, les courbes solutions 
-    sont toujours fermées (car le modèle est conservatif), mais leur forme est plus irrégulière. 
-    Elles montrent des oscillations plus amples ou plus asymétriques, dues à l'influence des termes 
-    non linéaires dominants loin de l'équilibre.
-\end{itemize}
-
-Ces observations confirment que le point d’équilibre non trivial du modèle de Lotka-Volterra 
-est un \textit{centre stable} : les trajectoires y restent proches, mais sans y converger. Ce 
-comportement est typique des systèmes dynamiques en dimension 2 conservatifs.
-
+\FloatBarrier
